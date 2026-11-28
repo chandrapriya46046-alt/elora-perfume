@@ -1,0 +1,72 @@
+import { useState, lazy, Suspense } from 'react';
+import Navbar from './components/Navbar';
+import Hero from './components/Hero';
+import Introduction from './components/Introduction';
+import FragranceNotes from './components/FragranceNotes';
+import ProductDetails from './components/ProductDetails';
+import AboutElora from './components/AboutElora';
+import ShopSection from './components/ShopSection';
+import Footer from './components/Footer';
+import AtelierBagDrawer from './components/AtelierBagDrawer';
+
+const BottleShowcase360 = lazy(() => import('./components/BottleShowcase360'));
+
+export default function App() {
+  const [bagItems, setBagItems] = useState([]);
+  const [isBagOpen, setIsBagOpen] = useState(false);
+
+  const handleAddToBag = ({ edition, engraving }) => {
+    const key = `${edition.id}-${engraving || 'plain'}`;
+    setBagItems((prev) => {
+      const existing = prev.find((item) => item.key === key);
+      if (existing) {
+        return prev.map((item) =>
+          item.key === key ? { ...item, qty: item.qty + 1 } : item
+        );
+      }
+      return [...prev, { key, edition, engraving, qty: 1 }];
+    });
+    setIsBagOpen(true);
+  };
+
+  const handleUpdateQty = (key, nextQty) => {
+    if (nextQty <= 0) {
+      setBagItems((prev) => prev.filter((item) => item.key !== key));
+      return;
+    }
+    setBagItems((prev) =>
+      prev.map((item) => (item.key === key ? { ...item, qty: nextQty } : item))
+    );
+  };
+
+  const totalCount = bagItems.reduce((sum, item) => sum + item.qty, 0);
+
+  return (
+    <>
+      <div className="grain-overlay" aria-hidden="true" />
+      <Navbar bagCount={totalCount} onOpenBag={() => setIsBagOpen(true)} />
+
+      <main>
+        <Hero />
+        <Suspense fallback={null}>
+          <BottleShowcase360 />
+        </Suspense>
+        <Introduction />
+        <FragranceNotes />
+        <ProductDetails />
+        <AboutElora />
+        <ShopSection onAddToBag={handleAddToBag} />
+      </main>
+
+      <Footer />
+
+      <AtelierBagDrawer
+        isOpen={isBagOpen}
+        items={bagItems}
+        onClose={() => setIsBagOpen(false)}
+        onUpdateQty={handleUpdateQty}
+        onClearBag={() => setBagItems([])}
+      />
+    </>
+  );
+}

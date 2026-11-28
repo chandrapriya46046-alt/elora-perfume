@@ -1,0 +1,56 @@
+:root {
+  /* Core Palette: Deep Black, Champagne Gold, Warm Beige */
+  --bg-obsidian: #070708;
+  --bg-charcoal: #0f0f12;
+  --bg-elevated: #16161a;
+  --bg-beige: #ece4d8;
+  --bg-beige-soft: #f5efe6;
+  --bg-beige-muted: #dfd5c5;
+
+  --gold-champagne: #d4b483;
+  --gold-bright: #ead2aa;
+  --gold-deep: #a98653;
+  --gold-glow: rgba(212, 180, 131, 0.24);
+  --gold-border: rgba(212, 180, 131, 0.28);
+
+  --text-ivory: #f6f1ea;
+  --text-beige: #c9bfae;
+  --text-muted-dark: #8c8478;
+  --text-ink: #121110;
+  --text-ink-soft: #544d44;
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Fluid Type Scale */
+  --text-hero: clamp(3.5rem, 8.5vw, 7.75rem);
+  --text-h1: clamp(2.5rem, 5.5vw, 4.75rem);
+  --text-h2: clamp(2rem, 4vw, 3.5rem);
+  --text-h3: clamp(1.375rem, 2.2vw, 1.875rem);
+  --text-lead: clamp(1.125rem, 1.6vw, 1.45rem);
+  --text-body: 1rem;
+  --text-sm: 0.875rem;
+  --text-xs: 0.75rem;
+
+  /* Spacing & Layout */
+  --container-max: 1280px;
+  --container-narrow: 920px;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --section-py: clamp(5.5rem, 11vw, 9.5rem);
+
+  /* Motion */
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-slow: 0.9s;
+  --duration-med: 0.55s;
+  --duration-fast: 0.3s;
+
+  /* Radii & Shadows */
+  --radius-sm: 8px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --radius-pill: 9999px;
+  --shadow-ambient: 0 32px 80px -24px rgba(0, 0, 0, 0.75);
+  --shadow-gold: 0 12px 40px -12px rgba(212, 180, 131, 0.3);
+}

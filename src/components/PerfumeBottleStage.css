@@ -1,0 +1,216 @@
+.bottle-stage {
+  --scroll-p: 0;
+  --scroll-abs: 0;
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --scroll-ry: -14deg;
+  --scroll-rx: 6deg;
+  --scroll-rz: -2deg;
+  --scroll-ty: -26px;
+
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 440px;
+  aspect-ratio: 420 / 560;
+  margin-inline: auto;
+  user-select: none;
+  perspective: 1100px;
+  transform-style: preserve-3d;
+}
+
+.bottle-stage--compact {
+  max-width: 360px;
+  --scroll-ry: 13deg;
+  --scroll-rx: 4deg;
+  --scroll-rz: 1.2deg;
+  --scroll-ty: 14px;
+}
+
+/* Deep Background Halo Plane */
+.bottle-stage__halo {
+  position: absolute;
+  inset: 10% 8%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(212, 180, 131, 0.24) 0%,
+    rgba(169, 134, 83, 0.09) 42%,
+    rgba(7, 7, 8, 0) 74%
+  );
+  filter: blur(34px);
+  pointer-events: none;
+  transform: translate3d(
+      calc(var(--scroll-p) * 14px),
+      calc(var(--scroll-p) * -18px),
+      -70px
+    )
+    scale(calc(1 + var(--scroll-abs) * 0.08));
+  animation: pulseHalo 7s var(--ease-smooth) infinite alternate;
+  will-change: transform, opacity;
+}
+
+/* Orbital Champagne Ring Plane */
+.bottle-stage__ring {
+  position: absolute;
+  width: 82%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 180, 131, 0.14);
+  box-shadow: inset 0 0 60px rgba(212, 180, 131, 0.05);
+  pointer-events: none;
+  transform: translate3d(
+      calc(var(--scroll-p) * -10px),
+      calc(var(--scroll-p) * -12px),
+      -44px
+    )
+    rotateY(calc(var(--scroll-p) * -10deg + var(--tilt-x) * -0.45))
+    rotateX(calc(var(--scroll-p) * 8deg + var(--tilt-y) * -0.45));
+  transition: transform 0.28s var(--ease-luxury);
+  will-change: transform;
+}
+
+/* GPU-composited Floating Motion Wrapper (no margin-top reflow) */
+.bottle-stage__float {
+  position: relative;
+  z-index: 2;
+  width: 92%;
+  aspect-ratio: 420 / 580;
+  transform-style: preserve-3d;
+  animation: floatBottle 7.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Main 3D Bottle Sculpt: damped scroll-driven 3D motion (no CSS transition lag) */
+.bottle-stage__sculpt {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: translate3d(
+      0,
+      calc(var(--scroll-p) * var(--scroll-ty)),
+      0
+    )
+    scale(calc(1 + var(--scroll-abs) * 0.03))
+    rotateY(calc(var(--scroll-p) * var(--scroll-ry)))
+    rotateX(calc(var(--scroll-p) * var(--scroll-rx)))
+    rotateZ(calc(var(--scroll-p) * var(--scroll-rz)));
+  will-change: transform;
+}
+
+.bottle-stage--compact .bottle-stage__sculpt {
+  transform: translate3d(
+      0,
+      calc(var(--scroll-p) * var(--scroll-ty)),
+      0
+    )
+    scale(calc(1 - var(--scroll-abs) * 0.035))
+    rotateY(calc(var(--scroll-p) * var(--scroll-ry)))
+    rotateX(calc(var(--scroll-p) * var(--scroll-rx)))
+    rotateZ(calc(var(--scroll-p) * var(--scroll-rz)));
+}
+
+/* Pointer-hover Tilt Layer: smooth luxury easing */
+.bottle-stage__tilt {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: rotateY(var(--tilt-x)) rotateX(var(--tilt-y));
+  transition: transform 0.35s var(--ease-luxury);
+  will-change: transform;
+}
+
+/* Stacked Pixel-Aligned 3D Bottle Planes (exact 1.000x match at 0deg) */
+.bottle-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.bottle-svg--back {
+  transform: translateZ(-18px) scale(1.0164);
+  filter: drop-shadow(0 36px 52px rgba(0, 0, 0, 0.85));
+}
+
+.bottle-svg--mid {
+  transform: translateZ(0px);
+}
+
+.bottle-svg--front {
+  transform: translateZ(22px) scale(0.98);
+}
+
+/* Studio Specular Sheen across Crystal Silhouette on Scroll */
+.bottle-svg__sheen {
+  transform-box: view-box;
+  opacity: calc(var(--scroll-abs) * 0.85);
+  transform: translateX(calc(var(--scroll-p) * 260px));
+  will-change: transform, opacity;
+}
+
+.bottle-stage--compact .bottle-svg__sheen {
+  transform: translateX(calc((1 - var(--scroll-p)) * 130px));
+}
+
+@keyframes floatBottle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes pulseHalo {
+  0% {
+    opacity: 0.72;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .bottle-stage {
+    --scroll-ry: -9deg;
+    --scroll-rx: 4deg;
+    --scroll-rz: -1.2deg;
+    --scroll-ty: -16px;
+  }
+
+  .bottle-stage--compact {
+    --scroll-ry: 8deg;
+    --scroll-rx: 3deg;
+    --scroll-rz: 0.8deg;
+    --scroll-ty: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bottle-stage__float,
+  .bottle-stage__halo {
+    animation: none !important;
+  }
+
+  .bottle-stage__sculpt,
+  .bottle-stage__tilt,
+  .bottle-stage__ring,
+  .bottle-stage__halo {
+    transform: none !important;
+  }
+
+  .bottle-svg--back,
+  .bottle-svg--front {
+    transform: none !important;
+  }
+
+  .bottle-svg__sheen {
+    opacity: 0 !important;
+  }
+}

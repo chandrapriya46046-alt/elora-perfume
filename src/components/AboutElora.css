@@ -1,0 +1,106 @@
+.about {
+  padding-block: var(--section-py);
+  background: linear-gradient(180deg, var(--bg-beige) 0%, var(--bg-beige-soft) 100%);
+  color: var(--text-ink);
+}
+
+.about__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2.5rem, 6vw, 5.5rem);
+  align-items: start;
+}
+
+.about__title {
+  font-size: var(--text-h1);
+  color: var(--text-ink);
+  margin-top: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.about__title em {
+  font-style: italic;
+  color: var(--gold-deep);
+}
+
+.about__copy {
+  font-size: 1.06rem;
+  line-height: 1.8;
+  color: var(--text-ink-soft);
+  margin-bottom: 1.25rem;
+  max-width: 52ch;
+}
+
+.about__seal {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(18, 17, 16, 0.14);
+}
+
+.about__seal-name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--text-ink);
+}
+
+.about__seal-role {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-ink-soft);
+}
+
+.about__pillars {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.about__pillar {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 1.25rem;
+  padding: 1.75rem;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(169, 134, 83, 0.22);
+  transition: transform var(--duration-med) var(--ease-luxury),
+    background-color var(--duration-fast);
+}
+
+.about__pillar:hover {
+  transform: translateX(6px);
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.about__pillar-index {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-style: italic;
+  color: var(--gold-deep);
+}
+
+.about__pillar-title {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 400;
+  color: var(--text-ink);
+  margin-bottom: 0.4rem;
+}
+
+.about__pillar-body {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text-ink-soft);
+}
+
+@media (max-width: 900px) {
+  .about__grid {
+    grid-template-columns: 1fr;
+  }
+}
