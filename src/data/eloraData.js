@@ -27,3 +27,9 @@ export const SHOP_EDITIONS = [
     badge: 'Limited Edition',
   },
 ];
+export const NAV_LINKS = [
+  { label: 'Introduction', href: '#introduction' },
+  { label: 'Olfactory', href: '#notes' },
+  { label: 'Craft', href: '#details' },
+  { label: 'Maison', href: '#about' },
+];
