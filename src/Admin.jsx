@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { supabase } from './lib/supabase';
 
 export default function Admin() {
@@ -40,21 +40,33 @@ export default function Admin() {
 
   async function login(e) {
     e.preventDefault();
-    setMessage('Logging in...');
+    setLoading(true);
+    setMessage('Checking login...');
 
-    console.log('Supabase URL:', import.meta.env.VITE_SUPABASE_URL);
+    try {
+      await supabase.auth.signOut();
 
-    const { data, error } = await supabase.auth.signInWithPassword({
-      email,
-      password
-    });
+      const { data, error } =
+        await supabase.auth.signInWithPassword({
+          email: email.trim(),
+          password
+        });
 
-    if (error) {
+      if (error) {
+        throw new Error('Supabase Login: ' + error.message);
+      }
+
+      if (!data.session?.access_token) {
+        throw new Error('Login session was not created.');
+      }
+
+      await loadOrders(data.session.access_token);
+
+    } catch (error) {
       setMessage(error.message);
-      return;
+    } finally {
+      setLoading(false);
     }
-
-    await loadOrders(data.session.access_token);
   }
 
   async function logout() {
@@ -64,16 +76,6 @@ export default function Admin() {
     setPassword('');
     setMessage('');
   }
-
-  useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => {
-      const token = data.session?.access_token;
-
-      if (token) {
-        loadOrders(token);
-      }
-    });
-  }, []);
 
   if (loggedIn) {
     return (
@@ -175,14 +177,18 @@ export default function Admin() {
           }}
         />
 
-        <button type="submit" style={{
-          width: '100%',
-          padding: '12px',
-          background: '#c6a66b',
-          border: 'none',
-          cursor: 'pointer'
-        }}>
-          Login
+        <button
+          type="submit"
+          disabled={loading}
+          style={{
+            width: '100%',
+            padding: '12px',
+            background: '#c6a66b',
+            border: 'none',
+            cursor: 'pointer'
+          }}
+        >
+          {loading ? 'Please wait...' : 'Login'}
         </button>
 
         {message && <p>{message}</p>}
