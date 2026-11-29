@@ -1,4 +1,4 @@
-import { useState, lazy, Suspense } from 'react';
+import { useState, useEffect, lazy, Suspense } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Introduction from './components/Introduction';
@@ -15,17 +15,48 @@ export default function App() {
   const [bagItems, setBagItems] = useState([]);
   const [isBagOpen, setIsBagOpen] = useState(false);
 
+  const [products, setProducts] = useState([]);
+  const [productsLoading, setProductsLoading] = useState(true);
+  const [productsError, setProductsError] = useState('');
+
+  useEffect(() => {
+    const fetchProducts = async () => {
+      try {
+        const response = await fetch(
+          'https://elora-perfume.onrender.com/api/products'
+        );
+
+        if (!response.ok) {
+          throw new Error('Failed to fetch products');
+        }
+
+        const data = await response.json();
+        setProducts(data);
+      } catch (error) {
+        setProductsError('Unable to load products');
+      } finally {
+        setProductsLoading(false);
+      }
+    };
+
+    fetchProducts();
+  }, []);
+
   const handleAddToBag = ({ edition, engraving }) => {
     const key = `${edition.id}-${engraving || 'plain'}`;
+
     setBagItems((prev) => {
       const existing = prev.find((item) => item.key === key);
+
       if (existing) {
         return prev.map((item) =>
           item.key === key ? { ...item, qty: item.qty + 1 } : item
         );
       }
+
       return [...prev, { key, edition, engraving, qty: 1 }];
     });
+
     setIsBagOpen(true);
   };
 
@@ -34,8 +65,11 @@ export default function App() {
       setBagItems((prev) => prev.filter((item) => item.key !== key));
       return;
     }
+
     setBagItems((prev) =>
-      prev.map((item) => (item.key === key ? { ...item, qty: nextQty } : item))
+      prev.map((item) =>
+        item.key === key ? { ...item, qty: nextQty } : item
+      )
     );
   };
 
@@ -44,18 +78,27 @@ export default function App() {
   return (
     <>
       <div className="grain-overlay" aria-hidden="true" />
+
       <Navbar bagCount={totalCount} onOpenBag={() => setIsBagOpen(true)} />
 
       <main>
         <Hero />
+
         <Suspense fallback={null}>
           <BottleShowcase360 />
         </Suspense>
+
         <Introduction />
         <FragranceNotes />
         <ProductDetails />
         <AboutElora />
-        <ShopSection onAddToBag={handleAddToBag} />
+
+        <ShopSection
+          onAddToBag={handleAddToBag}
+          products={products}
+          productsLoading={productsLoading}
+          productsError={productsError}
+        />
       </main>
 
       <Footer />
