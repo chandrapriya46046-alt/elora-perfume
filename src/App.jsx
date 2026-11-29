@@ -8,12 +8,14 @@ import AboutElora from './components/AboutElora';
 import ShopSection from './components/ShopSection';
 import Footer from './components/Footer';
 import AtelierBagDrawer from './components/AtelierBagDrawer';
+import CheckoutForm from './components/CheckoutForm';
 
 const BottleShowcase360 = lazy(() => import('./components/BottleShowcase360'));
 
 export default function App() {
   const [bagItems, setBagItems] = useState([]);
   const [isBagOpen, setIsBagOpen] = useState(false);
+  const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
 
   const [products, setProducts] = useState([]);
   const [productsLoading, setProductsLoading] = useState(true);
@@ -57,6 +59,7 @@ export default function App() {
       return [...prev, { key, edition, engraving, qty: 1 }];
     });
 
+    setIsCheckoutOpen(false);
     setIsBagOpen(true);
   };
 
@@ -104,12 +107,26 @@ export default function App() {
       <Footer />
 
       <AtelierBagDrawer
-        isOpen={isBagOpen}
+        isOpen={isBagOpen && !isCheckoutOpen}
         items={bagItems}
         onClose={() => setIsBagOpen(false)}
         onUpdateQty={handleUpdateQty}
         onClearBag={() => setBagItems([])}
+        onCheckout={() => {
+          setIsBagOpen(false);
+          setIsCheckoutOpen(true);
+        }}
       />
+
+      {isCheckoutOpen && (
+        <CheckoutForm
+          items={bagItems}
+          onClose={() => {
+            setIsCheckoutOpen(false);
+            setIsBagOpen(true);
+          }}
+        />
+      )}
     </>
   );
 }

@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import './AtelierBagDrawer.css';
 
 export default function AtelierBagDrawer({
@@ -7,29 +6,16 @@ export default function AtelierBagDrawer({
   onClose,
   onUpdateQty,
   onClearBag,
+  onCheckout,
 }) {
-  const [reserved, setReserved] = useState(false);
-
   const subtotal = items.reduce(
-    (sum, item) => sum + item.edition.price * item.qty,
+    (sum, item) => sum + Number(item.edition.price) * item.qty,
     0
   );
 
-  const handleCheckout = () => {
-    setReserved(true);
-    setTimeout(() => {
-      onClearBag();
-    }, 300);
-  };
-
-  const handleClose = () => {
-    setReserved(false);
-    onClose();
-  };
-
   return (
     <div className={`bag-overlay ${isOpen ? 'is-open' : ''}`} aria-hidden={!isOpen}>
-      <div className="bag-backdrop" onClick={handleClose} />
+      <div className="bag-backdrop" onClick={onClose} />
 
       <aside className="bag-drawer" role="dialog" aria-modal="true" aria-label="Atelier Bag">
         <div className="bag-drawer__head">
@@ -38,33 +24,16 @@ export default function AtelierBagDrawer({
             <h2 className="display-title bag-drawer__title">Atelier Bag</h2>
           </div>
 
-          <button
-            type="button"
-            className="bag-drawer__close"
-            onClick={handleClose}
-            aria-label="Close Atelier Bag"
-          >
+          <button type="button" className="bag-drawer__close" onClick={onClose}>
             ✕
           </button>
         </div>
 
         <div className="bag-drawer__body">
-          {reserved ? (
-            <div className="bag-drawer__confirmed">
-              <span className="bag-drawer__check">✦</span>
-              <h3 className="display-title">Allocation Reserved</h3>
-              <p>
-                Your ELORA Extrait de Parfum request has been registered with our Paris
-                concierge. Complimentary courier dispatch &amp; discovery vial included.
-              </p>
-              <button type="button" className="btn-ghost" onClick={handleClose}>
-                Return to Maison
-              </button>
-            </div>
-          ) : items.length === 0 ? (
+          {items.length === 0 ? (
             <div className="bag-drawer__empty">
               <p>Your atelier bag is currently empty.</p>
-              <a href="#shop" className="btn-ghost" onClick={handleClose}>
+              <a href="#shop" className="btn-ghost" onClick={onClose}>
                 Select an Edition
               </a>
             </div>
@@ -75,6 +44,7 @@ export default function AtelierBagDrawer({
                   <div className="bag-item__info">
                     <span className="bag-item__vol">{item.edition.volume}</span>
                     <h3 className="bag-item__name">{item.edition.name}</h3>
+
                     {item.engraving && (
                       <span className="bag-item__engraving">
                         Engraving: “{item.engraving}”
@@ -84,24 +54,17 @@ export default function AtelierBagDrawer({
 
                   <div className="bag-item__controls">
                     <div className="bag-qty">
-                      <button
-                        type="button"
-                        onClick={() => onUpdateQty(item.key, item.qty - 1)}
-                        aria-label="Decrease quantity"
-                      >
+                      <button type="button" onClick={() => onUpdateQty(item.key, item.qty - 1)}>
                         −
                       </button>
                       <span>{item.qty}</span>
-                      <button
-                        type="button"
-                        onClick={() => onUpdateQty(item.key, item.qty + 1)}
-                        aria-label="Increase quantity"
-                      >
+                      <button type="button" onClick={() => onUpdateQty(item.key, item.qty + 1)}>
                         +
                       </button>
                     </div>
+
                     <span className="bag-item__price">
-                      ${item.edition.price * item.qty}
+                      ₹{(Number(item.edition.price) * item.qty).toLocaleString('en-IN')}
                     </span>
                   </div>
                 </li>
@@ -110,18 +73,28 @@ export default function AtelierBagDrawer({
           )}
         </div>
 
-        {items.length > 0 && !reserved && (
+        {items.length > 0 && (
           <div className="bag-drawer__foot">
             <div className="bag-drawer__row">
               <span>Complimentary Express Courier</span>
               <span>Included</span>
             </div>
+
             <div className="bag-drawer__total">
               <span>Subtotal</span>
-              <span>${subtotal}</span>
+              <span>₹{subtotal.toLocaleString('en-IN')}</span>
             </div>
-            <button type="button" className="btn-gold bag-drawer__submit" onClick={handleCheckout}>
-              Complete Acquisition
+
+            <button
+              type="button"
+              className="btn-gold bag-drawer__submit"
+              onClick={onCheckout}
+            >
+              Proceed to Checkout
+            </button>
+
+            <button type="button" className="btn-ghost" onClick={onClearBag}>
+              Clear Bag
             </button>
           </div>
         )}

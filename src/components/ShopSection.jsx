@@ -32,6 +32,7 @@ export default function ShopSection({
   productsError = '',
 }) {
   const [selectedId, setSelectedId] = useState(SHOP_EDITIONS[1].id);
+  const [selectedProductId, setSelectedProductId] = useState(null);
   const [engraving, setEngraving] = useState('');
   const [ref, isVisible] = useReveal(0.12);
 
@@ -44,12 +45,48 @@ export default function ShopSection({
     SHOP_EDITIONS.find((item) => item.id === selectedId) ||
     SHOP_EDITIONS[1];
 
+  const selectedProduct = displayProducts.find(
+    (product) => product.id === selectedProductId
+  );
+
   const handleAcquire = () => {
+    if (selectedProduct) {
+      onAddToBag({
+        edition: {
+          id: `product-${selectedProduct.id}`,
+          name: selectedProduct.name,
+          volume: 'Perfume',
+          price: Number(selectedProduct.price),
+          note: selectedProduct.description,
+        },
+        engraving: '',
+      });
+      return;
+    }
+
     onAddToBag({
       edition: selectedEdition,
       engraving: engraving.trim(),
     });
   };
+
+  const selectEdition = (id) => {
+    setSelectedId(id);
+    setSelectedProductId(null);
+  };
+
+  const selectProduct = (id) => {
+    setSelectedProductId(id);
+    setEngraving('');
+  };
+
+  const currentName = selectedProduct
+    ? selectedProduct.name
+    : selectedEdition.name;
+
+  const currentPrice = selectedProduct
+    ? Number(selectedProduct.price)
+    : selectedEdition.price;
 
   return (
     <section id="shop" className="shop" ref={ref}>
@@ -84,34 +121,43 @@ export default function ShopSection({
             <div className="shop__backend-products">
               <h3>Available Fragrances</h3>
 
-              {productsLoading && (
-                <p>Loading ELORA fragrances...</p>
-              )}
+              {productsLoading && <p>Loading ELORA fragrances...</p>}
 
               {productsError && !productsLoading && (
                 <p>Showing saved fragrance details.</p>
               )}
 
-              {displayProducts.map((product) => (
-                <div className="shop__option" key={product.id}>
-                  <div className="shop__option-top">
-                    <span className="shop__option-vol">
-                      {product.name}
-                    </span>
-                    <span className="shop__option-price">
-                      ₹{Number(product.price).toLocaleString('en-IN')}
-                    </span>
-                  </div>
-                  <p className="shop__option-note">
-                    {product.description}
-                  </p>
-                </div>
-              ))}
+              {displayProducts.map((product) => {
+                const isSelected = selectedProductId === product.id;
+
+                return (
+                  <button
+                    type="button"
+                    key={product.id}
+                    className={`shop__option ${isSelected ? 'is-selected' : ''}`}
+                    onClick={() => selectProduct(product.id)}
+                  >
+                    <div className="shop__option-top">
+                      <span className="shop__option-vol">
+                        {product.name}
+                      </span>
+                      <span className="shop__option-price">
+                        ₹{Number(product.price).toLocaleString('en-IN')}
+                      </span>
+                    </div>
+                    <p className="shop__option-note">
+                      {product.description}
+                    </p>
+                    {isSelected && <span>Selected ✓</span>}
+                  </button>
+                );
+              })}
             </div>
 
             <div className="shop__options" role="radiogroup" aria-label="Select Volume">
               {SHOP_EDITIONS.map((edition) => {
-                const isSelected = edition.id === selectedEdition.id;
+                const isSelected =
+                  edition.id === selectedId && !selectedProduct;
 
                 return (
                   <button
@@ -120,14 +166,20 @@ export default function ShopSection({
                     role="radio"
                     aria-checked={isSelected}
                     className={`shop__option ${isSelected ? 'is-selected' : ''}`}
-                    onClick={() => setSelectedId(edition.id)}
+                    onClick={() => selectEdition(edition.id)}
                   >
                     <div className="shop__option-top">
                       <div>
-                        <span className="shop__option-vol">{edition.volume}</span>
-                        <span className="shop__option-oz">{edition.flOz}</span>
+                        <span className="shop__option-vol">
+                          {edition.volume}
+                        </span>
+                        <span className="shop__option-oz">
+                          {edition.flOz}
+                        </span>
                       </div>
-                      <span className="shop__option-price">${edition.price}</span>
+                      <span className="shop__option-price">
+                        ₹{edition.price.toLocaleString('en-IN')}
+                      </span>
                     </div>
 
                     <p className="shop__option-note">{edition.note}</p>
@@ -142,30 +194,34 @@ export default function ShopSection({
               })}
             </div>
 
-            <div className="shop__engraving">
-              <div className="shop__engraving-head">
-                <label htmlFor="elora-engraving">
-                  Complimentary Monogram Engraving
-                </label>
-                <span>{engraving.length}/10</span>
-              </div>
+            {!selectedProduct && (
+              <div className="shop__engraving">
+                <div className="shop__engraving-head">
+                  <label htmlFor="elora-engraving">
+                    Complimentary Monogram Engraving
+                  </label>
+                  <span>{engraving.length}/10</span>
+                </div>
 
-              <input
-                id="elora-engraving"
-                type="text"
-                maxLength={10}
-                value={engraving}
-                onChange={(e) => setEngraving(e.target.value)}
-                placeholder="Initials or date (e.g. A · V)"
-                className="shop__input"
-              />
-            </div>
+                <input
+                  id="elora-engraving"
+                  type="text"
+                  maxLength={10}
+                  value={engraving}
+                  onChange={(e) => setEngraving(e.target.value)}
+                  placeholder="Initials or date (e.g. A · V)"
+                  className="shop__input"
+                />
+              </div>
+            )}
 
             <div className="shop__checkout">
               <div className="shop__price-block">
-                <span className="shop__price-label">Edition Total</span>
+                <span className="shop__price-label">
+                  Edition Total
+                </span>
                 <span className="shop__price-amount">
-                  ${selectedEdition.price}
+                  ₹{currentPrice.toLocaleString('en-IN')}
                 </span>
               </div>
 
