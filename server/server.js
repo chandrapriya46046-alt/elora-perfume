@@ -129,7 +129,7 @@ async function verifySeller(req, res, next) {
 }
 
 // Seller-only orders
-app.get('/api/orders', async (req, res) => {
+app.get('/api/orders',verifySeller, async (req, res) => {
   try {
     const result = await pool.query(
       'SELECT * FROM orders ORDER BY created_at DESC'
