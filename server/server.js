@@ -96,7 +96,7 @@ app.post('/api/orders', async (req, res) => {
   }
 });
 
-// Verify seller login
+// Seller authentication with detailed server logs
 async function verifySeller(req, res, next) {
   try {
     const authHeader = req.headers.authorization || '';
@@ -105,31 +105,51 @@ async function verifySeller(req, res, next) {
       : '';
 
     if (!token) {
-      return res.status(401).json({ message: 'Login required.' });
+      console.log('VERIFY ERROR: No token received');
+      return res.status(401).json({
+        message: 'Login required.'
+      });
     }
 
     const { data, error } = await supabaseAuth.auth.getUser(token);
 
-    if (error || !data.user) {
-      return res.status(401).json({ message: 'Invalid login.' });
+    if (error) {
+      console.error('SUPABASE VERIFY ERROR:', error.message);
+      return res.status(401).json({
+        message: 'Token verification failed.'
+      });
+    }
+
+    if (!data.user) {
+      console.log('VERIFY ERROR: No user returned');
+      return res.status(401).json({
+        message: 'Invalid login.'
+      });
     }
 
     if (
       !process.env.ADMIN_USER_ID ||
       data.user.id !== process.env.ADMIN_USER_ID
     ) {
-      return res.status(403).json({ message: 'Seller access denied.' });
+      console.error('VERIFY ERROR: Admin ID mismatch');
+      return res.status(403).json({
+        message: 'Seller access denied.'
+      });
     }
 
     req.seller = data.user;
     next();
+
   } catch (error) {
-    res.status(401).json({ message: 'Authentication failed.' });
+    console.error('VERIFY SERVER ERROR:', error.message);
+    return res.status(401).json({
+      message: 'Authentication failed.'
+    });
   }
 }
 
 // Seller-only orders
-app.get('/api/orders',verifySeller, async (req, res) => {
+app.get('/api/orders', verifySeller, async (req, res) => {
   try {
     const result = await pool.query(
       'SELECT * FROM orders ORDER BY created_at DESC'
@@ -138,7 +158,9 @@ app.get('/api/orders',verifySeller, async (req, res) => {
     res.json(result.rows);
   } catch (error) {
     console.error('Fetch orders error:', error);
-    res.status(500).json({ message: 'Could not fetch orders.' });
+    res.status(500).json({
+      message: 'Could not fetch orders.'
+    });
   }
 });
 
