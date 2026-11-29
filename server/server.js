@@ -1,9 +1,9 @@
 import express from 'express';
 import cors from 'cors';
 import pg from 'pg';
+import { createClient } from '@supabase/supabase-js';
 
 const { Pool } = pg;
-
 const app = express();
 
 app.use(cors());
@@ -11,12 +11,14 @@ app.use(express.json());
 
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
-  ssl: {
-    rejectUnauthorized: false
-  }
+  ssl: { rejectUnauthorized: false }
 });
 
-// Create orders table
+const supabaseAuth = createClient(
+  process.env.SUPABASE_URL,
+  process.env.SUPABASE_PUBLISHABLE_KEY
+);
+
 async function createOrdersTable() {
   await pool.query(`
     CREATE TABLE IF NOT EXISTS orders (
@@ -45,16 +47,14 @@ app.get('/api/test', (req, res) => {
 });
 
 app.get('/api/products', (req, res) => {
-  const products = [
+  res.json([
     { id: 1, name: 'ELORA Rose', price: 2999, description: 'Elegant floral fragrance' },
     { id: 2, name: 'ELORA Oud', price: 3999, description: 'Premium luxury fragrance' },
     { id: 3, name: 'ELORA Vanilla', price: 2499, description: 'Warm vanilla fragrance' }
-  ];
-
-  res.json(products);
+  ]);
 });
 
-// Save orders in Supabase
+// Customer order submission
 app.post('/api/orders', async (req, res) => {
   try {
     const {
@@ -79,7 +79,7 @@ app.post('/api/orders', async (req, res) => {
     await pool.query(
       `INSERT INTO orders
       (order_id, name, phone, address, city, state, pin, payment, items, total)
-      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`,
+      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)`,
       [
         orderId, name, phone, address, city, state,
         pin, payment, JSON.stringify(items), Number(total)
@@ -90,12 +90,55 @@ app.post('/api/orders', async (req, res) => {
       message: 'Order saved successfully.',
       orderId
     });
-
   } catch (error) {
     console.error('Order save error:', error);
-    res.status(500).json({
-      message: 'Could not save order.'
-    });
+    res.status(500).json({ message: 'Could not save order.' });
+  }
+});
+
+// Verify seller login
+async function verifySeller(req, res, next) {
+  try {
+    const authHeader = req.headers.authorization || '';
+    const token = authHeader.startsWith('Bearer ')
+      ? authHeader.slice(7)
+      : '';
+
+    if (!token) {
+      return res.status(401).json({ message: 'Login required.' });
+    }
+
+    const { data, error } = await supabaseAuth.auth.getUser(token);
+
+    if (error || !data.user) {
+      return res.status(401).json({ message: 'Invalid login.' });
+    }
+
+    if (
+      !process.env.ADMIN_USER_ID ||
+      data.user.id !== process.env.ADMIN_USER_ID
+    ) {
+      return res.status(403).json({ message: 'Seller access denied.' });
+    }
+
+    req.seller = data.user;
+    next();
+  } catch (error) {
+    res.status(401).json({ message: 'Authentication failed.' });
+  }
+}
+
+// Seller-only orders
+app.get('/api/orders', async (req, res) => {
+  try {
+    const result = await pool.query(
+      'SELECT * FROM orders ORDER BY created_at DESC'
+    );
+
+    res.json(result.rows);
+  } catch (error) {
+    console.error('Fetch orders error:', error);
+    res.status(500).json({ message: 'Could not fetch orders.' });
   }
 });
 

@@ -1,3 +1,5 @@
+import ResetPassword from './ResetPassword';
+import Admin from './Admin';
 import { useState, useEffect, lazy, Suspense } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -78,6 +80,15 @@ export default function App() {
 
   const totalCount = bagItems.reduce((sum, item) => sum + item.qty, 0);
 
+  if (
+  window.location.pathname === '/reset-password' ||
+  window.location.hash.includes('type=recovery')
+) {
+  return <ResetPassword />;
+}
+
+  if (window.location.pathname === '/admin') return <Admin />;
+  
   return (
     <>
       <div className="grain-overlay" aria-hidden="true" />
