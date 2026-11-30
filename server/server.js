@@ -15,8 +15,8 @@ const pool = new Pool({
 });
 
 const supabaseAuth = createClient(
-  process.env.SUPABASE_URL,
-  process.env.SUPABASE_PUBLISHABLE_KEY
+  process.env.SUPABASE_URL?.trim(),
+  process.env.SUPABASE_PUBLISHABLE_KEY?.trim()
 );
 
 async function createOrdersTable() {
@@ -35,6 +35,11 @@ async function createOrdersTable() {
       total NUMERIC NOT NULL,
       created_at TIMESTAMPTZ DEFAULT NOW()
     );
+  `);
+
+  await pool.query(`
+    ALTER TABLE orders
+    ADD COLUMN IF NOT EXISTS status TEXT DEFAULT 'Pending';
   `);
 }
 
@@ -78,7 +83,8 @@ app.post('/api/orders', async (req, res) => {
 
     await pool.query(
       `INSERT INTO orders
-      (order_id, name, phone, address, city, state, pin, payment, items, total)
+      (order_id, name, phone, address, city, state,
+       pin, payment, items, total)
       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)`,
       [
         orderId, name, phone, address, city, state,
@@ -92,11 +98,13 @@ app.post('/api/orders', async (req, res) => {
     });
   } catch (error) {
     console.error('Order save error:', error);
-    res.status(500).json({ message: 'Could not save order.' });
+    res.status(500).json({
+      message: 'Could not save order.'
+    });
   }
 });
 
-// Seller authentication with detailed server logs
+// Verify seller login
 async function verifySeller(req, res, next) {
   try {
     const authHeader = req.headers.authorization || '';
@@ -105,23 +113,15 @@ async function verifySeller(req, res, next) {
       : '';
 
     if (!token) {
-      console.log('VERIFY ERROR: No token received');
       return res.status(401).json({
         message: 'Login required.'
       });
     }
 
-    const { data, error } = await supabaseAuth.auth.getUser(token);
+    const { data, error } =
+      await supabaseAuth.auth.getUser(token);
 
-    if (error) {
-      console.error('SUPABASE VERIFY ERROR:', error.message);
-      return res.status(401).json({
-        message: 'Token verification failed.'
-      });
-    }
-
-    if (!data.user) {
-      console.log('VERIFY ERROR: No user returned');
+    if (error || !data.user) {
       return res.status(401).json({
         message: 'Invalid login.'
       });
@@ -131,7 +131,6 @@ async function verifySeller(req, res, next) {
       !process.env.ADMIN_USER_ID ||
       data.user.id !== process.env.ADMIN_USER_ID
     ) {
-      console.error('VERIFY ERROR: Admin ID mismatch');
       return res.status(403).json({
         message: 'Seller access denied.'
       });
@@ -142,7 +141,8 @@ async function verifySeller(req, res, next) {
 
   } catch (error) {
     console.error('VERIFY SERVER ERROR:', error.message);
-    return res.status(401).json({
+
+    res.status(401).json({
       message: 'Authentication failed.'
     });
   }
@@ -156,10 +156,59 @@ app.get('/api/orders', verifySeller, async (req, res) => {
     );
 
     res.json(result.rows);
+
   } catch (error) {
     console.error('Fetch orders error:', error);
+
     res.status(500).json({
       message: 'Could not fetch orders.'
+    });
+  }
+});
+
+// Update order status - Seller only
+app.patch('/api/orders/:id/status', verifySeller, async (req, res) => {
+  try {
+    const { status } = req.body;
+
+    const allowedStatuses = [
+      'Pending',
+      'Processing',
+      'Shipped',
+      'Delivered',
+      'Cancelled'
+    ];
+
+    if (!allowedStatuses.includes(status)) {
+      return res.status(400).json({
+        message: 'Invalid order status.'
+      });
+    }
+
+    const result = await pool.query(
+      `UPDATE orders
+       SET status = $1
+       WHERE id = $2
+       RETURNING *`,
+      [status, req.params.id]
+    );
+
+    if (result.rows.length === 0) {
+      return res.status(404).json({
+        message: 'Order not found.'
+      });
+    }
+
+    res.json({
+      message: 'Order status updated successfully.',
+      order: result.rows[0]
+    });
+
+  } catch (error) {
+    console.error('Update status error:', error);
+
+    res.status(500).json({
+      message: 'Could not update order status.'
     });
   }
 });

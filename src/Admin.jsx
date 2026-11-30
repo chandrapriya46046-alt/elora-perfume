@@ -8,8 +8,10 @@ export default function Admin() {
   const [message, setMessage] = useState('');
   const [loggedIn, setLoggedIn] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [token, setToken] = useState('');
+  const [statusChanges, setStatusChanges] = useState({});
 
-  async function loadOrders(token) {
+  async function loadOrders(accessToken) {
     setLoading(true);
     setMessage('');
 
@@ -18,7 +20,7 @@ export default function Admin() {
         'https://elora-perfume.onrender.com/api/orders',
         {
           headers: {
-            Authorization: `Bearer ${token}`
+            Authorization: `Bearer ${accessToken}`
           }
         }
       );
@@ -30,7 +32,16 @@ export default function Admin() {
       }
 
       setOrders(data);
+      setToken(accessToken);
       setLoggedIn(true);
+
+      const initialStatuses = {};
+      data.forEach((order) => {
+        initialStatuses[order.id] = order.status || 'Pending';
+      });
+
+      setStatusChanges(initialStatuses);
+
     } catch (error) {
       setMessage(error.message);
     } finally {
@@ -69,11 +80,55 @@ export default function Admin() {
     }
   }
 
+  async function updateStatus(orderId) {
+    setMessage('');
+    setLoading(true);
+
+    try {
+      const response = await fetch(
+        `https://elora-perfume.onrender.com/api/orders/${orderId}/status`,
+        {
+          method: 'PATCH',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`
+          },
+          body: JSON.stringify({
+            status: statusChanges[orderId]
+          })
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || 'Status update failed');
+      }
+
+      setOrders((previousOrders) =>
+        previousOrders.map((order) =>
+          order.id === orderId
+            ? { ...order, status: data.order.status }
+            : order
+        )
+      );
+
+      setMessage('Order status updated successfully!');
+
+    } catch (error) {
+      setMessage(error.message);
+    } finally {
+      setLoading(false);
+    }
+  }
+
   async function logout() {
     await supabase.auth.signOut();
     setOrders([]);
     setLoggedIn(false);
     setPassword('');
+    setToken('');
+    setStatusChanges({});
     setMessage('');
   }
 
@@ -100,6 +155,7 @@ export default function Admin() {
             borderRadius: '10px'
           }}>
             <h3>{order.order_id}</h3>
+
             <p><b>Name:</b> {order.name}</p>
             <p><b>Phone:</b> {order.phone}</p>
             <p><b>Address:</b> {order.address}</p>
@@ -124,10 +180,49 @@ export default function Admin() {
               <b>Ordered:</b>{' '}
               {new Date(order.created_at).toLocaleString()}
             </p>
+
+            <p>
+              <b>Current Status:</b> {order.status || 'Pending'}
+            </p>
+
+            <div style={{ marginTop: '15px' }}>
+              <select
+                value={statusChanges[order.id] || 'Pending'}
+                onChange={(e) =>
+                  setStatusChanges((previous) => ({
+                    ...previous,
+                    [order.id]: e.target.value
+                  }))
+                }
+                style={{
+                  padding: '10px',
+                  marginRight: '10px'
+                }}
+              >
+                <option value="Pending">Pending</option>
+                <option value="Processing">Processing</option>
+                <option value="Shipped">Shipped</option>
+                <option value="Delivered">Delivered</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+
+              <button
+                onClick={() => updateStatus(order.id)}
+                disabled={loading}
+                style={{
+                  padding: '10px',
+                  background: '#c6a66b',
+                  border: 'none',
+                  cursor: 'pointer'
+                }}
+              >
+                Save Status
+              </button>
+            </div>
           </div>
         ))}
 
-        {loading && <p>Loading orders...</p>}
+        {loading && <p>Loading...</p>}
         {message && <p>{message}</p>}
       </div>
     );
