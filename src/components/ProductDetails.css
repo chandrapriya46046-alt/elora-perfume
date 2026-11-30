@@ -1,34 +1,36 @@
+/* Selective Deep Espresso Contrast Section */
 .details {
   padding-block: var(--section-py);
-  background: linear-gradient(180deg, var(--bg-obsidian) 0%, #0d0d10 100%);
-  border-top: 1px solid rgba(212, 180, 131, 0.1);
+  background: linear-gradient(180deg, var(--bg-espresso) 0%, var(--bg-espresso-deep) 100%);
+  color: var(--text-ivory);
 }
 
 .details__header {
   max-width: 720px;
-  margin-bottom: 3.5rem;
+  margin-bottom: 3.25rem;
 }
 
 .details__title {
   font-size: var(--text-h1);
-  margin-top: 1.25rem;
+  color: var(--text-ivory);
+  margin-top: 1.15rem;
 }
 
 .details__bento {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 1.25rem;
-  margin-bottom: 2rem;
+  margin-bottom: 1.75rem;
 }
 
 .details__card {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 270px;
-  padding: 2rem 1.75rem;
+  min-height: 250px;
+  padding: 2rem 1.85rem;
   border-radius: var(--radius-lg);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(223, 196, 150, 0.2);
   transition: transform var(--duration-med) var(--ease-luxury),
     border-color var(--duration-fast) var(--ease-smooth);
 }
@@ -37,80 +39,81 @@
   transform: translateY(-4px);
 }
 
-.details__card--dark {
-  background: linear-gradient(160deg, #16161a 0%, #0d0d0f 100%);
-}
-
 .details__card--gold {
-  background: linear-gradient(155deg, rgba(212, 180, 131, 0.22) 0%, rgba(169, 134, 83, 0.06) 100%);
-  border-color: rgba(212, 180, 131, 0.34);
+  background: linear-gradient(155deg, rgba(197, 163, 107, 0.24) 0%, rgba(150, 117, 66, 0.08) 100%);
+  border-color: rgba(223, 196, 150, 0.4);
 }
 
-.details__card--beige {
-  background: linear-gradient(160deg, var(--bg-beige-soft) 0%, var(--bg-beige) 100%);
-  color: var(--text-ink);
+.details__card--light {
+  background: linear-gradient(160deg, var(--bg-ivory) 0%, var(--bg-cream) 100%);
+  color: var(--text-espresso);
   border-color: transparent;
+}
+
+.details__card--dark {
+  background: linear-gradient(160deg, #3d2d26 0%, #281c17 100%);
 }
 
 .details__metric {
   font-family: var(--font-display);
-  font-size: clamp(2.8rem, 4.5vw, 4rem);
-  font-weight: 300;
+  font-size: clamp(2.5rem, 4vw, 3.65rem);
+  font-weight: 400;
   line-height: 1;
   color: var(--gold-bright);
-  margin-bottom: 2.25rem;
+  margin-bottom: 2rem;
 }
 
-.details__card--beige .details__metric {
+.details__card--light .details__metric {
   color: var(--gold-deep);
 }
 
 .details__card-label {
-  font-size: 0.78rem;
-  font-weight: 500;
+  font-size: 0.76rem;
+  font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  margin-bottom: 0.65rem;
+  margin-bottom: 0.55rem;
 }
 
 .details__card-copy {
-  font-size: 0.92rem;
-  color: var(--text-beige);
+  font-size: 0.94rem;
+  color: var(--text-cream);
 }
 
-.details__card--beige .details__card-copy {
-  color: var(--text-ink-soft);
+.details__card--light .details__card-copy {
+  color: var(--text-brown);
 }
 
 .details__dossier {
   padding: clamp(1.5rem, 3.5vw, 2.75rem);
   border-radius: var(--radius-lg);
-  border: 1px solid rgba(212, 180, 131, 0.16);
-  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(223, 196, 150, 0.22);
+  background: rgba(248, 243, 234, 0.04);
 }
 
 .details__dossier-head {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  padding-bottom: 1.25rem;
-  margin-bottom: 1.25rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 1.2rem;
+  margin-bottom: 1.4rem;
+  border-bottom: 1px solid rgba(223, 196, 150, 0.16);
   font-size: 0.72rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--gold-champagne);
+  color: var(--gold-bright);
 }
 
 .details__dossier-code {
-  color: var(--text-muted-dark);
+  color: var(--text-nude);
 }
 
 .details__rows {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 1.5rem 3rem;
+  gap: 1.4rem 3rem;
 }
 
 .details__row {
@@ -123,22 +126,21 @@
   font-size: 0.7rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--text-muted-dark);
+  color: var(--text-nude);
 }
 
 .details__row dd {
-  font-size: 1rem;
+  font-size: 1.02rem;
   color: var(--text-ivory);
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 960px) {
   .details__bento {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 640px) {
-  .details__bento,
   .details__rows {
     grid-template-columns: 1fr;
   }

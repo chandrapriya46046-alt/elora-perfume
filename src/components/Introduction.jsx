@@ -1,4 +1,5 @@
 import { useReveal } from '../hooks/useReveal';
+import heroBottleImg from '../assets/hero-bottle.jpg';
 import './Introduction.css';
 
 export default function Introduction() {
@@ -6,34 +7,51 @@ export default function Introduction() {
 
   return (
     <section id="introduction" className="intro" ref={ref}>
-      <div className={`container container--narrow intro__inner reveal ${isVisible ? 'is-visible' : ''}`}>
-        <span className="eyebrow eyebrow--dark intro__eyebrow">The Creation</span>
-
-        <h2 className="display-title intro__headline">
-          Composed like architecture.
-          <br />
-          <em>Worn like cashmere.</em>
-        </h2>
-
-        <p className="intro__body">
-          ELORA was conceived around a single discipline: remove every superfluous note until
-          only luminosity remains. Distilled in small copper alembics and rested for ninety
-          days in darkened amphorae, each drop opens bright as morning air over Calabria
-          before settling into molten sandalwood and warm skin.
-        </p>
-
-        <div className="intro__pillars">
-          <div className="intro__stat">
-            <span className="intro__stat-value">148</span>
-            <span className="intro__stat-label">Single-Harvest Botanicals</span>
+      <div className={`container intro__grid reveal ${isVisible ? 'is-visible' : ''}`}>
+        <div className="intro__media">
+          <div className="intro__card-frame">
+            <img
+              src={heroBottleImg}
+              alt="ELORA Extrait de Parfum resting on warm travertine stone"
+              className="intro__img"
+            />
           </div>
-          <div className="intro__stat">
-            <span className="intro__stat-value">32%</span>
-            <span className="intro__stat-label">Pure Extrait Oil</span>
+          <div className="intro__quote-card">
+            <span className="intro__quote-mark">“</span>
+            <p>
+              Composed like architecture. Worn like cashmere.
+            </p>
           </div>
-          <div className="intro__stat">
-            <span className="intro__stat-value">N° 014</span>
-            <span className="intro__stat-label">Numbered Grasse Batch</span>
+        </div>
+
+        <div className="intro__copy">
+          <span className="eyebrow eyebrow--dark intro__eyebrow">The Creation</span>
+
+          <h2 className="display-title intro__headline">
+            Quiet radiance in
+            <br />
+            <em>liquid form.</em>
+          </h2>
+
+          <p className="intro__body">
+            ELORA is conceived around thoughtful restraint: luminous citrus opening into
+            soft Grasse florals before settling into warm sandalwood and amber. Designed
+            to linger close to the skin as an unmistakable personal signature.
+          </p>
+
+          <div className="intro__pillars">
+            <div className="intro__stat">
+              <span className="intro__stat-value">Extrait</span>
+              <span className="intro__stat-label">Pure Parfum Concentration</span>
+            </div>
+            <div className="intro__stat">
+              <span className="intro__stat-value">50–100 ml</span>
+              <span className="intro__stat-label">Signature Flacons</span>
+            </div>
+            <div className="intro__stat">
+              <span className="intro__stat-value">N° 014</span>
+              <span className="intro__stat-label">Atelier Batch</span>
+            </div>
           </div>
         </div>
       </div>

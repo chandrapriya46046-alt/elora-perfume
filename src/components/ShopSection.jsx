@@ -2,6 +2,10 @@ import { useState } from 'react';
 import { SHOP_EDITIONS } from '../data/eloraData';
 import { useReveal } from '../hooks/useReveal';
 import PerfumeBottleStage from './PerfumeBottleStage';
+import productRoseImg from '../assets/product-rose.jpg';
+import productOudImg from '../assets/product-oud.jpg';
+import productVanillaImg from '../assets/product-vanilla.jpg';
+import heroBottleImg from '../assets/hero-bottle.jpg';
 import './ShopSection.css';
 
 const fallbackProducts = [
@@ -9,6 +13,14 @@ const fallbackProducts = [
   { id: 2, name: 'ELORA Oud', price: 3999, description: 'Premium luxury fragrance' },
   { id: 3, name: 'ELORA Vanilla', price: 2499, description: 'Warm vanilla fragrance' },
 ];
+
+function getProductImage(name = '') {
+  const lower = name.toLowerCase();
+  if (lower.includes('rose')) return productRoseImg;
+  if (lower.includes('oud')) return productOudImg;
+  if (lower.includes('vanilla')) return productVanillaImg;
+  return heroBottleImg;
+}
 
 export default function ShopSection({
   onAddToBag,
@@ -73,76 +85,112 @@ export default function ShopSection({
   return (
     <section id="shop" className="shop" ref={ref}>
       <div className="container">
-        <div className={`shop__grid reveal ${isVisible ? 'is-visible' : ''}`}>
+        <div className={`shop__header reveal ${isVisible ? 'is-visible' : ''}`}>
+          <span className="eyebrow">Private Acquisition</span>
+          <h2 className="display-title shop__title">
+            ELORA <span className="display-italic">Extrait de Parfum</span>
+          </h2>
+          <p className="shop__subtitle">
+            Select your signature fragrance and flacon volume. Bottled to order with
+            complimentary presentation.
+          </p>
+        </div>
+
+        <div className={`shop__grid reveal reveal-delay-1 ${isVisible ? 'is-visible' : ''}`}>
+          {/* Left Stage: Selected Fragrance Visual + Interactive Plaque */}
           <div className="shop__stage">
-            <PerfumeBottleStage
-              variant="compact"
-              engraving={
-                engraving.trim()
-                  ? `${engraving.trim()} · ${selectedEdition.volume}`
-                  : `PARIS · ${selectedEdition.volume}`
-              }
-            />
+            {selectedProduct ? (
+              <div className="shop__preview-card">
+                <div className="shop__preview-img-wrap">
+                  <img
+                    src={getProductImage(selectedProduct.name)}
+                    alt={selectedProduct.name}
+                    className="shop__preview-img"
+                  />
+                  {engraving.trim() && (
+                    <span className="shop__engraving-tag">
+                      Monogram: {engraving.trim().toUpperCase()}
+                    </span>
+                  )}
+                </div>
+                <div className="shop__preview-meta">
+                  <span className="shop__preview-vol">{selectedEdition.volume}</span>
+                  <h3 className="shop__preview-name">{selectedProduct.name}</h3>
+                  <p className="shop__preview-desc">{selectedProduct.description}</p>
+                </div>
+              </div>
+            ) : (
+              <div className="shop__stage-bottle">
+                <PerfumeBottleStage
+                  variant="compact"
+                  engraving={
+                    engraving.trim()
+                      ? `${engraving.trim()} · ${selectedEdition.volume}`
+                      : `PARIS · ${selectedEdition.volume}`
+                  }
+                />
+              </div>
+            )}
 
             <p className="shop__stage-note">
               Complimentary white-glove delivery &amp; 2 ml trial vial included to test on skin before unsealing your flacon.
             </p>
           </div>
 
+          {/* Right Configurator: Fragrance Cards, Volume, Engraving & Add to Bag */}
           <div className="shop__config">
-            <span className="eyebrow">Private Acquisition</span>
-
-            <h2 className="display-title shop__title">
-              ELORA <span className="display-italic">Extrait de Parfum</span>
-            </h2>
-
-            <p className="shop__subtitle">
-              Select your fragrance and flacon volume.
-              Bottled to order from Batch N° 014.
-            </p>
-
             <div className="shop__backend-products">
-              <h3>1. Select Your Fragrance</h3>
+              <div className="shop__step-head">
+                <h3>1. Select Your Fragrance</h3>
+                {productsLoading && <span className="shop__status">Loading fragrances…</span>}
+                {productsError && !productsLoading && (
+                  <span className="shop__status">Showing saved fragrance details</span>
+                )}
+              </div>
 
-              {productsLoading && <p>Loading ELORA fragrances...</p>}
+              <div className="shop__product-cards">
+                {displayProducts.map((product) => {
+                  const isSelected =
+                    String(selectedProductId) === String(product.id);
 
-              {productsError && !productsLoading && (
-                <p>Showing saved fragrance details.</p>
-              )}
+                  return (
+                    <button
+                      type="button"
+                      key={product.id}
+                      className={`shop__product-card ${isSelected ? 'is-selected' : ''}`}
+                      onClick={() => setSelectedProductId(product.id)}
+                    >
+                      <div className="shop__product-thumb">
+                        <img
+                          src={getProductImage(product.name)}
+                          alt={product.name}
+                        />
+                      </div>
 
-              {displayProducts.map((product) => {
-                const isSelected =
-                  String(selectedProductId) === String(product.id);
-
-                return (
-                  <button
-                    type="button"
-                    key={product.id}
-                    className={`shop__option ${isSelected ? 'is-selected' : ''}`}
-                    onClick={() => setSelectedProductId(product.id)}
-                  >
-                    <div className="shop__option-top">
-                      <span className="shop__option-vol">
-                        {product.name}
-                      </span>
-
-                      <span className="shop__option-price">
-                        From ₹{Number(product.price).toLocaleString('en-IN')}
-                      </span>
-                    </div>
-
-                    <p className="shop__option-note">
-                      {product.description}
-                    </p>
-
-                    {isSelected && <span>Selected ✓</span>}
-                  </button>
-                );
-              })}
+                      <div className="shop__product-info">
+                        <div className="shop__option-top">
+                          <span className="shop__option-vol">
+                            {product.name}
+                          </span>
+                          <span className="shop__option-price">
+                            From ₹{Number(product.price).toLocaleString('en-IN')}
+                          </span>
+                        </div>
+                        <p className="shop__option-note">{product.description}</p>
+                        {isSelected && (
+                          <span className="shop__selected-pill">Selected ✓</span>
+                        )}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
             <div className="shop__options" role="radiogroup" aria-label="Select Volume">
-              <h3>2. Select Your Volume</h3>
+              <div className="shop__step-head">
+                <h3>2. Select Your Volume</h3>
+              </div>
 
               {SHOP_EDITIONS.map((edition) => {
                 const isSelected = edition.id === selectedId;
@@ -158,12 +206,8 @@ export default function ShopSection({
                   >
                     <div className="shop__option-top">
                       <div>
-                        <span className="shop__option-vol">
-                          {edition.volume}
-                        </span>
-                        <span className="shop__option-oz">
-                          {edition.flOz}
-                        </span>
+                        <span className="shop__option-vol">{edition.volume}</span>
+                        <span className="shop__option-oz">{edition.flOz}</span>
                       </div>
 
                       <span className="shop__option-price">
@@ -177,13 +221,14 @@ export default function ShopSection({
 
                     <p className="shop__option-note">{edition.note}</p>
 
-                    {edition.badge && (
-                      <span className="shop__option-badge">
-                        {edition.badge}
-                      </span>
-                    )}
-
-                    {isSelected && <span>Selected ✓</span>}
+                    <div className="shop__option-foot">
+                      {edition.badge && (
+                        <span className="shop__option-badge">{edition.badge}</span>
+                      )}
+                      {isSelected && (
+                        <span className="shop__selected-pill">Selected ✓</span>
+                      )}
+                    </div>
                   </button>
                 );
               })}
@@ -212,10 +257,7 @@ export default function ShopSection({
 
             <div className="shop__checkout">
               <div className="shop__price-block">
-                <span className="shop__price-label">
-                  Edition Total
-                </span>
-
+                <span className="shop__price-label">Edition Total</span>
                 <span className="shop__price-amount">
                   {selectedProduct
                     ? `₹${currentPrice.toLocaleString('en-IN')}`
@@ -229,7 +271,7 @@ export default function ShopSection({
                 onClick={handleAcquire}
                 disabled={!selectedProduct}
               >
-                Shop Now
+                Add to Bag
                 <svg
                   width="15"
                   height="15"

@@ -1,7 +1,7 @@
 .about {
   padding-block: var(--section-py);
-  background: linear-gradient(180deg, var(--bg-beige) 0%, var(--bg-beige-soft) 100%);
-  color: var(--text-ink);
+  background: linear-gradient(175deg, var(--bg-blush) 0%, var(--bg-ivory) 100%);
+  color: var(--text-espresso);
 }
 
 .about__grid {
@@ -13,9 +13,9 @@
 
 .about__title {
   font-size: var(--text-h1);
-  color: var(--text-ink);
+  color: var(--text-espresso);
   margin-top: 1.25rem;
-  margin-bottom: 1.75rem;
+  margin-bottom: 1.65rem;
 }
 
 .about__title em {
@@ -26,7 +26,7 @@
 .about__copy {
   font-size: 1.06rem;
   line-height: 1.8;
-  color: var(--text-ink-soft);
+  color: var(--text-brown);
   margin-bottom: 1.25rem;
   max-width: 52ch;
 }
@@ -37,14 +37,15 @@
   gap: 1rem;
   margin-top: 1.5rem;
   padding-top: 1.5rem;
-  border-top: 1px solid rgba(18, 17, 16, 0.14);
+  border-top: 1px solid rgba(51, 37, 31, 0.14);
 }
 
 .about__seal-name {
   display: block;
   font-family: var(--font-display);
   font-size: 1.35rem;
-  color: var(--text-ink);
+  font-weight: 500;
+  color: var(--text-espresso);
 }
 
 .about__seal-role {
@@ -52,35 +53,36 @@
   font-size: 0.72rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--text-ink-soft);
+  color: var(--text-taupe);
 }
 
 .about__pillars {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 1.15rem;
 }
 
 .about__pillar {
   display: grid;
   grid-template-columns: 44px 1fr;
-  gap: 1.25rem;
+  gap: 1.15rem;
   padding: 1.75rem;
   border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.45);
-  border: 1px solid rgba(169, 134, 83, 0.22);
+  background: rgba(248, 243, 234, 0.78);
+  border: 1px solid rgba(197, 163, 107, 0.28);
+  box-shadow: var(--shadow-card);
   transition: transform var(--duration-med) var(--ease-luxury),
     background-color var(--duration-fast);
 }
 
 .about__pillar:hover {
   transform: translateX(6px);
-  background: rgba(255, 255, 255, 0.75);
+  background: var(--bg-ivory);
 }
 
 .about__pillar-index {
   font-family: var(--font-display);
-  font-size: 1.55rem;
+  font-size: 1.5rem;
   font-style: italic;
   color: var(--gold-deep);
 }
@@ -88,15 +90,15 @@
 .about__pillar-title {
   font-family: var(--font-display);
   font-size: 1.55rem;
-  font-weight: 400;
-  color: var(--text-ink);
-  margin-bottom: 0.4rem;
+  font-weight: 500;
+  color: var(--text-espresso);
+  margin-bottom: 0.35rem;
 }
 
 .about__pillar-body {
-  font-size: 0.95rem;
+  font-size: 0.96rem;
   line-height: 1.65;
-  color: var(--text-ink-soft);
+  color: var(--text-brown);
 }
 
 @media (max-width: 900px) {

@@ -1,12 +1,12 @@
-import PerfumeBottleStage from './PerfumeBottleStage';
+import heroBottleImg from '../assets/hero-bottle.jpg';
 import './Hero.css';
 
 export default function Hero() {
   return (
     <section id="top" className="hero">
       <div className="hero__backdrop" aria-hidden="true">
-        <div className="hero__beam hero__beam--left" />
-        <div className="hero__beam hero__beam--right" />
+        <div className="hero__sunlight hero__sunlight--top" />
+        <div className="hero__sunlight hero__sunlight--blush" />
       </div>
 
       <div className="container hero__grid">
@@ -20,49 +20,58 @@ export default function Hero() {
           </h1>
 
           <p className="hero__subtitle">
-            Crafted in Grasse at 32% pure extrait concentration. ELORA balances sunlit
-            Calabrian bergamot with velvety Damask rose and aged Mysore sandalwood—leaving
-            an intimate, luminous signature on skin.
+            An unforgettable fragrance. A signature that speaks without words.
           </p>
 
           <div className="hero__actions">
-            <a href="#shop" className="btn-gold">
-              Shop ELORA
+            <a href="#showcase" className="btn-gold">
+              EXPLORE ELORA
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
                 <path d="M5 12h14M13 5l7 7-7 7" />
               </svg>
             </a>
-            <a href="#notes" className="btn-ghost">
-              Explore Notes
+            <a href="#shop" className="btn-ghost">
+              DISCOVER THE COLLECTION
             </a>
           </div>
 
           <div className="hero__meta">
             <div>
+              <span className="hero__meta-label">Collection</span>
+              <span className="hero__meta-value">ELORA Signature</span>
+            </div>
+            <div>
               <span className="hero__meta-label">Concentration</span>
-              <span className="hero__meta-value">32% Extrait</span>
+              <span className="hero__meta-value">Extrait de Parfum</span>
             </div>
             <div>
-              <span className="hero__meta-label">Origin</span>
-              <span className="hero__meta-value">Grasse, France</span>
-            </div>
-            <div>
-              <span className="hero__meta-label">Longevity</span>
-              <span className="hero__meta-value">16+ Hours</span>
+              <span className="hero__meta-label">Editions</span>
+              <span className="hero__meta-value">50–100 ml</span>
             </div>
           </div>
         </div>
 
         <div className="hero__visual">
-          <PerfumeBottleStage variant="hero" />
-          <span className="hero__caption">
-            Flacon N° 014 · Hand-polished crystal &amp; brushed champagne brass
-          </span>
+          <div className="hero__frame">
+            <div className="hero__frame-halo" aria-hidden="true" />
+            <div className="hero__arch">
+              <img
+                src={heroBottleImg}
+                alt="ELORA Extrait de Parfum crystal flacon on warm travertine stone in golden morning light"
+                className="hero__image"
+              />
+              <div className="hero__sheen" aria-hidden="true" />
+            </div>
+            <div className="hero__badge-float">
+              <span className="hero__badge-kicker">Atelier Edition</span>
+              <span className="hero__badge-title">ELORA · Paris &amp; Grasse</span>
+            </div>
+          </div>
         </div>
       </div>
 
-      <a href="#introduction" className="hero__scroll" aria-label="Scroll to introduction">
-        <span>Scroll to Discover</span>
+      <a href="#showcase" className="hero__scroll" aria-label="Scroll to 360 degree bottle showcase">
+        <span>Scroll to Experience 360°</span>
         <span className="hero__scroll-line" />
       </a>
     </section>

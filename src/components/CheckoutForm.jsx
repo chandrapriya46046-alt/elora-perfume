@@ -75,25 +75,31 @@ export default function CheckoutForm({ items, onClose }) {
   if (order) {
     return (
       <div className="checkout-page">
-        <div className="checkout-container">
-          <h2>Thank You for Choosing ELORA</h2>
-          <p>Your order has been successfully recorded.</p>
+        <div className="checkout-container checkout-confirmed">
+          <span className="checkout-eyebrow">Maison ELORA · Confirmed</span>
+          <h2 className="display-title">Thank You for Choosing ELORA</h2>
+          <p className="checkout-subtitle">Your order has been successfully recorded.</p>
 
-          <h3>Order Confirmation</h3>
-          <p>Order ID: {order.orderId}</p>
-          <p>Customer: {order.name}</p>
-          <p>Mobile: {order.phone}</p>
-          <p>Delivery Address: {order.address}, {order.city}, {order.state} - {order.pin}</p>
-
-          <h3>Order Details</h3>
-          {order.items.map((item, index) => (
-            <p key={index}>
-              {item.name} — {item.volume} × {item.quantity}
+          <div className="checkout-summary-box">
+            <h3>Order Confirmation</h3>
+            <p><strong>Order ID:</strong> {order.orderId}</p>
+            <p><strong>Customer:</strong> {order.name}</p>
+            <p><strong>Mobile:</strong> {order.phone}</p>
+            <p>
+              <strong>Delivery Address:</strong> {order.address}, {order.city}, {order.state} - {order.pin}
             </p>
-          ))}
+          </div>
 
-          <p>Payment Method: {order.payment}</p>
-          <p>Payment Status: Pending</p>
+          <div className="checkout-summary-box">
+            <h3>Order Details</h3>
+            {order.items.map((item, index) => (
+              <p key={index}>
+                {item.name} — {item.volume} × {item.quantity}
+              </p>
+            ))}
+            <p><strong>Payment Method:</strong> {order.payment}</p>
+            <p><strong>Payment Status:</strong> Pending</p>
+          </div>
 
           <div className="checkout-total">
             <span>Total Amount</span>
@@ -119,8 +125,22 @@ export default function CheckoutForm({ items, onClose }) {
           ← Back to Bag
         </button>
 
-        <h2>ELORA Checkout</h2>
-        <p>Delivery Details</p>
+        <span className="checkout-eyebrow">Private Acquisition</span>
+        <h2 className="display-title">ELORA Checkout</h2>
+        <p className="checkout-subtitle">Delivery Details &amp; Order Summary</p>
+
+        <div className="checkout-summary-box">
+          <h3>Order Summary</h3>
+          {items.map((item) => (
+            <div key={item.key} className="checkout-summary-item">
+              <span>
+                {item.edition.name} ({item.edition.volume}) × {item.qty}
+                {item.engraving ? ` · “${item.engraving}”` : ''}
+              </span>
+              <strong>₹{(Number(item.edition.price) * item.qty).toLocaleString('en-IN')}</strong>
+            </div>
+          ))}
+        </div>
 
         <form onSubmit={handleSubmit}>
           <label>Full Name</label>
@@ -154,21 +174,27 @@ export default function CheckoutForm({ items, onClose }) {
             placeholder="House number, street, area"
           />
 
-          <label>City</label>
-          <input
-            name="city"
-            value={form.city}
-            onChange={handleChange}
-            required
-          />
+          <div className="checkout-row-2">
+            <div>
+              <label>City</label>
+              <input
+                name="city"
+                value={form.city}
+                onChange={handleChange}
+                required
+              />
+            </div>
 
-          <label>State</label>
-          <input
-            name="state"
-            value={form.state}
-            onChange={handleChange}
-            required
-          />
+            <div>
+              <label>State</label>
+              <input
+                name="state"
+                value={form.state}
+                onChange={handleChange}
+                required
+              />
+            </div>
+          </div>
 
           <label>PIN Code</label>
           <input
@@ -181,9 +207,9 @@ export default function CheckoutForm({ items, onClose }) {
             required
           />
 
-          <h3>Payment Method</h3>
+          <h3 className="checkout-section-title">Payment Method</h3>
 
-          <label>
+          <label className={`checkout-payment ${form.payment === 'COD' ? 'is-active' : ''}`}>
             <input
               type="radio"
               name="payment"
@@ -191,10 +217,10 @@ export default function CheckoutForm({ items, onClose }) {
               checked={form.payment === 'COD'}
               onChange={handleChange}
             />
-            Cash on Delivery
+            <span>Cash on Delivery</span>
           </label>
 
-          <label>
+          <label className={`checkout-payment ${form.payment === 'UPI' ? 'is-active' : ''}`}>
             <input
               type="radio"
               name="payment"
@@ -202,10 +228,10 @@ export default function CheckoutForm({ items, onClose }) {
               checked={form.payment === 'UPI'}
               onChange={handleChange}
             />
-            UPI
+            <span>UPI</span>
           </label>
 
-          <label>
+          <label className={`checkout-payment ${form.payment === 'PhonePe' ? 'is-active' : ''}`}>
             <input
               type="radio"
               name="payment"
@@ -213,17 +239,19 @@ export default function CheckoutForm({ items, onClose }) {
               checked={form.payment === 'PhonePe'}
               onChange={handleChange}
             />
-            PhonePe
+            <span>PhonePe</span>
           </label>
 
-          <p>Online payment setup is pending. No payment will be collected yet.</p>
+          <p className="checkout-note">
+            Online payment setup is pending. No payment will be collected yet.
+          </p>
 
           <div className="checkout-total">
             <span>Total Amount</span>
             <strong>₹{total.toLocaleString('en-IN')}</strong>
           </div>
 
-          {error && <p>{error}</p>}
+          {error && <p className="checkout-error">{error}</p>}
 
           <button
             type="submit"

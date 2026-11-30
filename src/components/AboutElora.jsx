@@ -13,31 +13,30 @@ export default function AboutElora() {
             <span className="eyebrow eyebrow--dark">Maison ELORA</span>
 
             <h2 className="display-title about__title">
-              Born in Grasse.
+              Thoughtful design.
               <br />
-              <em>Guided by quiet luxury.</em>
+              <em>Timeless presence.</em>
             </h2>
 
             <p className="about__copy">
-              Founded between the stone terraces of Grasse and a sunlit Parisian studio,
-              ELORA rejects seasonal excess. We craft a single monumental signature—revisited
-              annually only as rare harvests permit.
+              ELORA is built on quiet elegance—pairing refined glass architecture with
+              balanced, enduring fragrance compositions designed for every memorable occasion.
             </p>
 
             <p className="about__copy">
-              Every flacon is filled by gravity, sealed with a turned champagne-brass crown,
-              and rested in warm linen coffrets designed to be kept for decades.
+              From the champagne-gold crown to the luxury gift presentation, every detail
+              reflects modern perfumery crafted without visual excess.
             </p>
 
             <div className="about__seal">
-              <svg width="52" height="52" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                <circle cx="32" cy="32" r="30" stroke="#A98653" strokeWidth="1" />
-                <circle cx="32" cy="32" r="24" stroke="#A98653" strokeWidth="0.6" strokeDasharray="2 3" />
+              <svg width="54" height="54" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <circle cx="32" cy="32" r="30" stroke="#967542" strokeWidth="1" />
+                <circle cx="32" cy="32" r="24" stroke="#C5A36B" strokeWidth="0.7" strokeDasharray="2 3" />
                 <text
                   x="32"
                   y="37"
                   textAnchor="middle"
-                  fill="#121110"
+                  fill="#33251F"
                   fontFamily="Cormorant Garamond, Georgia, serif"
                   fontSize="18"
                   letterSpacing="0.14em"
@@ -46,8 +45,8 @@ export default function AboutElora() {
                 </text>
               </svg>
               <div>
-                <span className="about__seal-name">Éléonore Vasseur</span>
-                <span className="about__seal-role">Founder &amp; Master Nose</span>
+                <span className="about__seal-name">Maison ELORA</span>
+                <span className="about__seal-role">Haute Parfumerie · Signature House</span>
               </div>
             </div>
           </div>
