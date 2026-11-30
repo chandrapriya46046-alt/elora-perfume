@@ -3,10 +3,8 @@ import Admin from './Admin';
 import { useState, useEffect, lazy, Suspense } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import Introduction from './components/Introduction';
 import FragranceNotes from './components/FragranceNotes';
 import ProductDetails from './components/ProductDetails';
-import AboutElora from './components/AboutElora';
 import ShopSection from './components/ShopSection';
 import Footer from './components/Footer';
 import AtelierBagDrawer from './components/AtelierBagDrawer';
@@ -102,10 +100,8 @@ export default function App() {
           <BottleShowcase360 />
         </Suspense>
 
-        <Introduction />
         <FragranceNotes />
         <ProductDetails />
-        <AboutElora />
 
         <ShopSection
           onAddToBag={handleAddToBag}

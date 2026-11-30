@@ -1,11 +1,12 @@
 .hero {
   position: relative;
-  min-height: 100svh;
+  /* Use svh on modern browsers; cap max so desktop-mode mobile doesn't create huge empty space */
+  min-height: min(100svh, 900px);
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding-top: clamp(6.5rem, 10vw, 8.25rem);
-  padding-bottom: clamp(4.5rem, 7vw, 6rem);
+  justify-content: flex-start;
+  padding-top: clamp(5.5rem, 9vw, 8.25rem);
+  padding-bottom: clamp(3rem, 6vw, 5.5rem);
   overflow: hidden;
   background: radial-gradient(circle at 76% 32%, rgba(233, 216, 208, 0.72) 0%, transparent 48%),
     radial-gradient(circle at 18% 72%, rgba(197, 163, 107, 0.16) 0%, transparent 46%),
@@ -269,7 +270,7 @@
   }
 
   .hero__frame {
-    width: min(360px, 86vw);
+    width: min(320px, 72vw);
   }
 
   .hero__badge-float {
@@ -284,5 +285,31 @@
 
   .hero__scroll {
     display: none;
+  }
+}
+
+/* Narrow viewport: mobile, tablet portrait, and desktop-mode on phones.
+   Prevents the stacked layout from leaving excessive vertical whitespace. */
+@media (max-width: 600px) {
+  .hero {
+    min-height: 0;
+    padding-top: clamp(4.75rem, 8vw, 6rem);
+    padding-bottom: clamp(2rem, 5vw, 3.5rem);
+  }
+
+  .hero__frame {
+    width: min(260px, 68vw);
+  }
+
+  .hero__title {
+    font-size: clamp(2.2rem, 8.5vw, 3.2rem);
+  }
+
+  .hero__meta {
+    gap: 1.25rem;
+  }
+
+  .hero__meta-value {
+    font-size: 1rem;
   }
 }

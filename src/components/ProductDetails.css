@@ -31,12 +31,6 @@
   padding: 2rem 1.85rem;
   border-radius: var(--radius-lg);
   border: 1px solid rgba(223, 196, 150, 0.2);
-  transition: transform var(--duration-med) var(--ease-luxury),
-    border-color var(--duration-fast) var(--ease-smooth);
-}
-
-.details__card:hover {
-  transform: translateY(-4px);
 }
 
 .details__card--gold {

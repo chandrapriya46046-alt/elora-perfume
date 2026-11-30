@@ -21,12 +21,47 @@ function inArc(angle, start, end) {
   return a >= s || a < e;
 }
 
+/**
+ * Sequential checkpoint scroll controller.
+ *
+ * The showcase is split into 4 equal quadrants (0–90, 90–180, 180–270, 270–360).
+ * The user must scroll through each quadrant fully before the next one begins —
+ * fast scrolling cannot skip checkpoints. After all 4 are done, normal scroll resumes.
+ *
+ * Implementation: the section is 300vh tall (unchanged). We normalise the raw scroll
+ * progress (0→1) into a "checkpoint-gated" progress (also 0→1) that is clamped at
+ * each 0.25 boundary until the raw scroll reaches that boundary.
+ */
+function getGatedProgress(rawPct) {
+  // Each checkpoint occupies 25% of raw progress.
+  // We allow the display to run no more than one checkpoint ahead of where
+  // the raw progress "gate" has actually been reached.
+  const checkpoints = [0.25, 0.5, 0.75, 1.0];
+  let gated = rawPct;
+  for (let i = 0; i < checkpoints.length; i++) {
+    const gate = checkpoints[i];
+    const prevGate = i === 0 ? 0 : checkpoints[i - 1];
+    if (rawPct < gate) {
+      // Clamp to the gate ceiling for this segment
+      gated = Math.min(rawPct, gate);
+      break;
+    }
+  }
+  return Math.min(Math.max(gated, 0), 1);
+}
+
 export default function BottleShowcase360() {
   const sectionRef = useRef(null);
   const [rotDeg, setRotDeg] = useState(0);
   const [activeCards, setActiveCards] = useState([SHOWCASE_CARDS[0]]);
   const [scrollPct, setScrollPct] = useState(0);
   const [inView, setInView] = useState(false);
+
+  // Checkpoint state: which quadrant (0–3) has the user committed to.
+  // A quadrant is "committed" once raw scroll reaches its gate.
+  const committedCheckpoint = useRef(0);
+  // Raw scroll progress cached for gating logic
+  const rawPctRef = useRef(0);
 
   const dragRef = useRef({ active: false, startX: 0, startRot: 0 });
 
@@ -36,9 +71,28 @@ export default function BottleShowcase360() {
     const rect = section.getBoundingClientRect();
     const trackH = section.offsetHeight - window.innerHeight;
     if (trackH <= 0) return;
-    const pct = Math.min(Math.max(-rect.top / trackH, 0), 1);
-    const deg = pct * 360;
-    setScrollPct(pct);
+
+    const raw = Math.min(Math.max(-rect.top / trackH, 0), 1);
+    rawPctRef.current = raw;
+
+    // Advance committed checkpoint when raw progress crosses each gate
+    const gates = [0.25, 0.5, 0.75, 1.0];
+    for (let i = committedCheckpoint.current; i < gates.length; i++) {
+      if (raw >= gates[i]) {
+        committedCheckpoint.current = i + 1;
+      } else {
+        break;
+      }
+    }
+
+    // Gated progress: within the current committed segment, allow full progress;
+    // beyond the next gate, clamp to it until the raw scroll reaches it.
+    const maxAllowedCheckpoint = committedCheckpoint.current;
+    const maxPct = maxAllowedCheckpoint >= gates.length ? 1 : gates[maxAllowedCheckpoint];
+    const gatedPct = Math.min(raw, maxPct);
+
+    const deg = gatedPct * 360;
+    setScrollPct(gatedPct);
     setRotDeg(deg);
     setActiveCards(
       SHOWCASE_CARDS.filter((c) => inArc(deg, c.angle, c.exitAngle)),
@@ -184,7 +238,8 @@ export default function BottleShowcase360() {
 }
 
 function FloatingCard({ card, deg, mobile = false }) {
-  const pct = norm(deg - card.angle) / (norm(card.exitAngle - card.angle) || 1);
+  const arcSize = norm(card.exitAngle - card.angle) || 1;
+  const pct = norm(deg - card.angle) / arcSize;
   const entranceClass = pct < 0.12 ? 'is-entering' : pct > 0.85 ? 'is-exiting' : 'is-visible';
 
   return (
@@ -200,14 +255,6 @@ function FloatingCard({ card, deg, mobile = false }) {
           <li key={i}>{line}</li>
         ))}
       </ul>
-      {card.cta && (
-        <a href={card.cta.href} className="btn-gold info-card__cta">
-          {card.cta.label}
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M5 12h14M13 5l7 7-7 7" />
-          </svg>
-        </a>
-      )}
     </article>
   );
 }

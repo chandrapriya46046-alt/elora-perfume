@@ -212,12 +212,6 @@
   border-radius: var(--radius-md);
   background: var(--bg-cream);
   border: 1px solid rgba(51, 37, 31, 0.08);
-  transition: border-color var(--duration-fast), transform var(--duration-fast);
-}
-
-.notes__accord-card:hover {
-  border-color: var(--gold-champagne);
-  transform: translateX(4px);
 }
 
 .notes__accord-num {
