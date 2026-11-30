@@ -5,7 +5,7 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  padding-top: clamp(5.5rem, 9vw, 8.25rem);
+  padding-top: clamp(6.75rem, 9.5vw, 8.5rem);
   padding-bottom: clamp(3rem, 6vw, 5.5rem);
   overflow-x: hidden;
   overflow-y: visible;
@@ -116,6 +116,7 @@
 .hero__visual {
   display: flex;
   justify-content: center;
+  padding-top: 14px;
   animation: heroFrameIn 1.15s var(--ease-luxury) 0.1s both;
 }
 
@@ -259,8 +260,8 @@
   .hero {
     /* On tablet / mobile the image is order-1 (first). Give enough top
        padding so the arch dome + its halo sit comfortably below the
-       fixed navbar (~60px) with breathing room. */
-    padding-top: clamp(5.75rem, 11vw, 7.5rem);
+       fixed navbar (~77px) with clean breathing room. */
+    padding-top: clamp(6.5rem, 11vw, 7.75rem);
   }
 
   .hero__grid {
@@ -299,13 +300,13 @@
 
 /* Narrow viewport: mobile, tablet portrait, and desktop-mode on phones.
    Prevents the stacked layout from leaving excessive vertical whitespace
-   while keeping the full dome/arch visible below the navbar. */
+   while keeping the full dome/arch + outer halo cleanly below the navbar. */
 @media (max-width: 600px) {
   .hero {
     min-height: 0;
-    /* ~6rem = 96px — clears the fixed navbar (~56px) with ~40px breathing room
-       so the dome top and its halo outline are never clipped. */
-    padding-top: clamp(5.5rem, 16vw, 6.5rem);
+    /* ~6.5rem (104px) + 14px halo buffer on .hero__visual clears the
+       ~77px fixed navbar with ~27px of balanced breathing space. */
+    padding-top: clamp(6.5rem, 17vw, 7rem);
     padding-bottom: clamp(2rem, 5vw, 3.5rem);
   }
 
