@@ -33,9 +33,10 @@
 
 .footer__form-label {
   display: block;
-  font-size: 0.75rem;
+  font-size: 0.68rem;
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
   color: var(--gold-bright);
   margin-bottom: 0.75rem;
 }
@@ -63,9 +64,10 @@
 }
 
 .footer__input-group button {
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 500;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
   color: var(--gold-bright);
   padding-left: 1rem;
   transition: opacity var(--duration-fast);
@@ -89,11 +91,12 @@
 }
 
 .footer__col-title {
-  font-size: 0.75rem;
+  font-size: 0.68rem;
   font-weight: 500;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
   color: var(--gold-bright);
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.2rem;
 }
 
 .footer__list,

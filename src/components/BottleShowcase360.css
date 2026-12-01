@@ -35,7 +35,11 @@
 }
 
 .showcase360__bg-glow {
-  display: none;
+  position: absolute;
+  inset: 22% 18%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(223, 196, 150, 0.16) 0%, transparent 72%);
+  filter: blur(60px);
 }
 
 .showcase360__top-header {
@@ -83,9 +87,10 @@
 
 .showcase360__halo {
   position: absolute;
-  inset: 12%;
+  inset: 10%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(223, 196, 150, 0.14) 0%, transparent 66%);
+  background: radial-gradient(circle, rgba(223, 196, 150, 0.24) 0%, transparent 68%);
+  filter: blur(28px);
   pointer-events: none;
 }
 
@@ -117,43 +122,65 @@
   align-items: flex-start;
 }
 
-/* Warm Ivory Editorial Floating Info Cards */
+/* Warm Ivory / Champagne Cream Floating Info Cards */
 .info-card {
   position: relative;
   max-width: min(300px, 31vw);
-  padding: 1.5rem;
+  padding: 1.35rem 1.5rem;
   border-radius: var(--radius-md);
-  border: 1px solid rgba(197, 163, 107, 0.35);
-  background: rgba(248, 243, 234, 0.96);
+  border: 1px solid rgba(197, 163, 107, 0.45);
+  background: rgba(248, 243, 234, 0.95);
   color: var(--text-espresso);
-  box-shadow: 0 12px 28px -12px rgba(15, 10, 8, 0.35);
+  box-shadow: 0 22px 48px -16px rgba(15, 10, 8, 0.45);
   opacity: 0;
-  transform: translateY(8px);
-  transition: opacity 0.32s var(--ease-luxury), transform 0.32s var(--ease-luxury);
+  transform: translateY(10px) scale(0.97);
+  transition: opacity 0.45s var(--ease-luxury), transform 0.45s var(--ease-luxury);
+  will-change: opacity, transform;
 }
 
 .info-card.is-entering {
   opacity: 0;
-  transform: translateY(8px);
+  transform: translateY(14px) scale(0.96);
 }
 
 .info-card.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
 }
 
 .info-card.is-exiting {
   opacity: 0;
-  transform: translateY(-6px);
+  transform: translateY(-10px) scale(0.97);
+}
+
+.info-card__line {
+  position: absolute;
+  top: 50%;
+  height: 1px;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.info-card__line--left {
+  left: 100%;
+  width: clamp(1.5rem, 3.5vw, 3.5rem);
+  background: linear-gradient(90deg, rgba(197, 163, 107, 0.7), transparent);
+}
+
+.info-card__line--right {
+  right: 100%;
+  width: clamp(1.5rem, 3.5vw, 3.5rem);
+  background: linear-gradient(90deg, transparent, rgba(197, 163, 107, 0.7));
 }
 
 .info-card__eyebrow {
   display: block;
-  font-size: 0.75rem;
+  font-size: 0.62rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
   color: var(--gold-deep);
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.4rem;
 }
 
 .info-card__headline {
@@ -226,24 +253,25 @@
 .showcase360__scroll-pct {
   font-family: var(--font-display);
   font-size: 1rem;
-  font-variant-numeric: tabular-nums;
   color: var(--gold-bright);
   line-height: 1;
 }
 
 .showcase360__scroll-text {
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
   color: var(--text-nude);
 }
 
 .showcase360__hint {
   position: absolute;
-  bottom: -1.5rem;
+  bottom: -1.4rem;
   left: 50%;
   transform: translateX(-50%);
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
+  font-size: 0.64rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
   color: var(--text-nude);
   transition: opacity 0.4s var(--ease-luxury);
   white-space: nowrap;

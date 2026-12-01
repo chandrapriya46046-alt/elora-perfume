@@ -88,7 +88,7 @@ export default function ShopSection({
         <div className={`shop__header reveal ${isVisible ? 'is-visible' : ''}`}>
           <span className="eyebrow">Private Acquisition</span>
           <h2 className="display-title shop__title">
-            ELORA Extrait de Parfum
+            ELORA <span className="display-italic">Extrait de Parfum</span>
           </h2>
           <p className="shop__subtitle">
             Select your signature fragrance and flacon volume. Bottled to order with
@@ -178,12 +178,7 @@ export default function ShopSection({
                         </div>
                         <p className="shop__option-note">{product.description}</p>
                         {isSelected && (
-                          <span className="shop__selected-pill">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
-                              <path d="M20 6L9 17l-5-5" />
-                            </svg>
-                            Selected
-                          </span>
+                          <span className="shop__selected-pill">Selected ✓</span>
                         )}
                       </div>
                     </button>
@@ -231,12 +226,7 @@ export default function ShopSection({
                         <span className="shop__option-badge">{edition.badge}</span>
                       )}
                       {isSelected && (
-                        <span className="shop__selected-pill">
-                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
-                            <path d="M20 6L9 17l-5-5" />
-                          </svg>
-                          Selected
-                        </span>
+                        <span className="shop__selected-pill">Selected ✓</span>
                       )}
                     </div>
                   </button>

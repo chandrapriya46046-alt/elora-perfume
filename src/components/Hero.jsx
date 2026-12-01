@@ -4,36 +4,41 @@ import './Hero.css';
 export default function Hero() {
   return (
     <section id="top" className="hero">
+      <div className="hero__backdrop" aria-hidden="true">
+        <div className="hero__sunlight hero__sunlight--top" />
+        <div className="hero__sunlight hero__sunlight--blush" />
+      </div>
+
       <div className="container hero__grid">
         <div className="hero__copy">
           <span className="eyebrow hero__eyebrow">Extrait de Parfum · Edition N° 01</span>
 
           <h1 className="display-title hero__title">
-            ELORA Extrait
+            Sculpted Silence.
             <br />
-            de Parfum
+            <span className="display-italic">Liquid Gold.</span>
           </h1>
 
           <p className="hero__subtitle">
-            Calabrian bergamot, Grasse rose, and aged Mysore sandalwood — composed to linger close to the skin.
+            An unforgettable fragrance. A signature that speaks without words.
           </p>
 
           <div className="hero__actions">
             <a href="#showcase" className="btn-gold">
-              Explore the Flacon
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+              EXPLORE ELORA
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
                 <path d="M5 12h14M13 5l7 7-7 7" />
               </svg>
             </a>
             <a href="#shop" className="btn-ghost">
-              Select an Edition
+              DISCOVER THE COLLECTION
             </a>
           </div>
 
           <div className="hero__meta">
             <div>
-              <span className="hero__meta-label">Origin</span>
-              <span className="hero__meta-value">Paris &amp; Grasse</span>
+              <span className="hero__meta-label">Collection</span>
+              <span className="hero__meta-value">ELORA Signature</span>
             </div>
             <div>
               <span className="hero__meta-label">Concentration</span>
@@ -52,16 +57,21 @@ export default function Hero() {
             <div className="hero__arch">
               <img
                 src={heroBottleImg}
-                alt="ELORA Extrait de Parfum crystal flacon on warm travertine stone in morning light"
+                alt="ELORA Extrait de Parfum crystal flacon on warm travertine stone in golden morning light"
                 className="hero__image"
               />
+              <div className="hero__sheen" aria-hidden="true" />
+            </div>
+            <div className="hero__badge-float">
+              <span className="hero__badge-kicker">Atelier Edition</span>
+              <span className="hero__badge-title">ELORA · Paris &amp; Grasse</span>
             </div>
           </div>
         </div>
       </div>
 
       <a href="#showcase" className="hero__scroll" aria-label="Scroll to 360 degree bottle showcase">
-        <span>Inspect 360°</span>
+        <span>Scroll to Experience 360°</span>
         <span className="hero__scroll-line" />
       </a>
     </section>

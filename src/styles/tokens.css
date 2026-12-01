@@ -59,17 +59,17 @@
 
   /* Motion */
   --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
-  --duration-slow: 0.45s;
-  --duration-med: 0.24s;
-  --duration-fast: 0.16s;
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-slow: 0.85s;
+  --duration-med: 0.5s;
+  --duration-fast: 0.28s;
 
-  /* Radii & Shadows (4px grid & nested radius discipline) */
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-pill: 8px;
-  --shadow-ambient: 0 8px 24px rgba(51, 37, 31, 0.06);
-  --shadow-card: 0 2px 8px rgba(51, 37, 31, 0.05);
-  --shadow-gold: 0 2px 8px rgba(51, 37, 31, 0.08);
+  /* Radii & Shadows */
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --radius-pill: 9999px;
+  --shadow-ambient: 0 28px 64px -22px rgba(51, 37, 31, 0.16);
+  --shadow-card: 0 18px 44px -18px rgba(51, 37, 31, 0.12);
+  --shadow-gold: 0 14px 36px -12px rgba(197, 163, 107, 0.42);
 }

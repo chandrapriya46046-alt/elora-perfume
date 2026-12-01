@@ -9,7 +9,38 @@
   padding-bottom: clamp(3rem, 6vw, 5.5rem);
   overflow-x: hidden;
   overflow-y: visible;
-  background: linear-gradient(180deg, var(--bg-ivory) 0%, var(--bg-cream) 100%);
+  background: radial-gradient(circle at 76% 32%, rgba(233, 216, 208, 0.72) 0%, transparent 48%),
+    radial-gradient(circle at 18% 72%, rgba(197, 163, 107, 0.16) 0%, transparent 46%),
+    linear-gradient(170deg, var(--bg-ivory) 0%, var(--bg-cream) 65%, #e8dac6 100%);
+}
+
+.hero__backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero__sunlight {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+}
+
+.hero__sunlight--top {
+  width: 44vw;
+  height: 44vw;
+  top: -14vw;
+  right: 6vw;
+  background: radial-gradient(circle, rgba(223, 196, 150, 0.45), transparent 70%);
+}
+
+.hero__sunlight--blush {
+  width: 36vw;
+  height: 36vw;
+  bottom: -10vw;
+  left: -8vw;
+  background: radial-gradient(circle, rgba(233, 216, 208, 0.75), transparent 72%);
 }
 
 .hero__grid {
@@ -67,9 +98,10 @@
 
 .hero__meta-label {
   display: block;
-  font-size: 0.75rem;
+  font-size: 0.68rem;
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
   color: var(--text-taupe);
   margin-bottom: 0.25rem;
 }
@@ -106,7 +138,7 @@
   border-radius: 230px 230px 22px 22px;
   overflow: hidden;
   background: var(--bg-cream);
-  box-shadow: 0 24px 48px -20px rgba(51, 37, 31, 0.2);
+  box-shadow: 0 36px 72px -24px rgba(51, 37, 31, 0.28);
   aspect-ratio: 3 / 4;
 }
 
@@ -114,6 +146,11 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 1.1s var(--ease-luxury);
+}
+
+.hero__frame:hover .hero__image {
+  transform: scale(1.035);
 }
 
 .hero__sheen {
@@ -142,9 +179,10 @@
 
 .hero__badge-kicker {
   display: block;
-  font-size: 0.6875rem;
+  font-size: 0.6rem;
   font-weight: 500;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
   color: var(--gold-deep);
   margin-bottom: 0.15rem;
 }
@@ -164,10 +202,11 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.5rem;
-  font-size: 0.75rem;
+  gap: 0.55rem;
+  font-size: 0.62rem;
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
   color: var(--text-taupe);
   transition: color var(--duration-fast);
 }
@@ -178,8 +217,9 @@
 
 .hero__scroll-line {
   width: 1px;
-  height: 24px;
+  height: 26px;
   background: linear-gradient(180deg, var(--gold-champagne), transparent);
+  animation: scrollPulse 2.2s ease-in-out infinite;
 }
 
 @keyframes heroRise {
