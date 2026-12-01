@@ -28,10 +28,10 @@ export const SHOP_EDITIONS = [
   },
 ];
 export const NAV_LINKS = [
-  { label: 'Introduction', href: '#introduction' },
+  { label: 'Showcase', href: '#showcase' },
   { label: 'Olfactory', href: '#notes' },
   { label: 'Craft', href: '#details' },
-  { label: 'Maison', href: '#about' },
+  { label: 'Collection', href: '#shop' },
 ];
 export const FRAGRANCE_TIERS = [
   {

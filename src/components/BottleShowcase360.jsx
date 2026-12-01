@@ -163,9 +163,9 @@ export default function BottleShowcase360() {
         </div>
 
         <div className="showcase360__top-header">
-          <span className="eyebrow eyebrow--light">360° Atelier Inspection</span>
+          <span className="eyebrow eyebrow--light">360° Inspection</span>
           <h2 className="display-title showcase360__heading">
-            Crafted in every <span className="display-italic--light">angle.</span>
+            Every facet of the flacon
           </h2>
         </div>
 
@@ -244,10 +244,6 @@ function FloatingCard({ card, deg, mobile = false }) {
 
   return (
     <article className={`info-card ${entranceClass} ${mobile ? 'info-card--mobile' : ''}`}>
-      {!mobile && (
-        <div className={`info-card__line info-card__line--${card.side}`} aria-hidden="true" />
-      )}
-
       <span className="info-card__eyebrow">{card.eyebrow}</span>
       <h3 className="info-card__headline">{card.headline}</h3>
       <ul className="info-card__list">

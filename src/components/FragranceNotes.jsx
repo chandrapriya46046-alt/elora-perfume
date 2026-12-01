@@ -37,10 +37,10 @@ export default function FragranceNotes() {
         <header className={`notes__header reveal ${isVisible ? 'is-visible' : ''}`}>
           <span className="eyebrow">Olfactory Architecture</span>
           <h2 className="display-title notes__title">
-            Three movements in <span className="display-italic">evolving harmony.</span>
+            Three movements in harmony
           </h2>
           <p className="notes__lead">
-            Explore each layer of ELORA—from sparkling citrus openings to graceful florals
+            Explore each layer of ELORA — from sparkling citrus openings to graceful florals
             and warm lingering woods.
           </p>
         </header>
@@ -79,8 +79,6 @@ export default function FragranceNotes() {
                 />
               ) : (
                 <div className="notes__base-art" aria-label={visual.alt}>
-                  <div className="notes__base-orb notes__base-orb--amber" />
-                  <div className="notes__base-orb notes__base-orb--wood" />
                   <span className="notes__base-monogram">ELORA</span>
                   <span className="notes__base-sub">Sandalwood · Amber Resin</span>
                 </div>
